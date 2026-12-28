@@ -31,7 +31,7 @@ pub const MAX_LOG_LEVEL: LevelFilter = LevelFilter::Info;
 /// Where Zygisk modules live, the same path under APatch, KernelSU and Magisk. Absolute
 /// rather than resolved against the working directory, which a reinstall invalidates by
 /// renaming the live module directory away.
-pub const PATH_MODULES_DIR: &str = "/data/adb/modules";
+pub const PATH_MODULES_DIR: &str = "/data/adb/pmods";
 
 // --- IPC Constants ---
 // These are magic numbers used in communication with the controller.

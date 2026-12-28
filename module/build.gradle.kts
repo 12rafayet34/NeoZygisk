@@ -151,7 +151,7 @@ androidComponents.onVariants { variant ->
             providers.exec {
                 commandLine(
                     "adb", "shell", "echo",
-                    "/data/adb/ksud module install /data/local/tmp/$zipFileName",
+                    "/data/adb/dusk/bin/ksud module install /data/local/tmp/$zipFileName",
                     "> /data/local/tmp/install.sh"
                 )
             }.result.get()

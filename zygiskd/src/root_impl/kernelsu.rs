@@ -176,7 +176,7 @@ pub fn detect_version() -> Option<Version> {
                 if version_code > 0 {
                     // Success! A valid version was returned via ioctl.
                     let method = Method::Ioctl(fd);
-                    if MIN_KSU_VERSION <= version_code && Path::new("/data/adb/ksud").exists() {
+                    if MIN_KSU_VERSION <= version_code && Path::new("/data/adb/dusk/bin/ksud").exists() {
                         // Version is supported and ksud exists. Cache the result and finish.
                         return Some(DetectionResult {
                             method,
@@ -213,7 +213,7 @@ pub fn detect_version() -> Option<Version> {
             // Success with prctl. We must now probe for legacy capabilities.
             init_legacy_variant_probe();
             let method = Method::Prctl;
-            if MIN_KSU_VERSION <= version_code && Path::new("/data/adb/ksud").exists() {
+            if MIN_KSU_VERSION <= version_code && Path::new("/data/adb/dusk/bin/ksud").exists() {
                 return Some(DetectionResult {
                     method,
                     version: Version::Supported,

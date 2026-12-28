@@ -188,7 +188,7 @@ impl MountNamespaceManager {
             if matches!(root_impl::get(), root_impl::RootImpl::KernelSU) {
                 mount_infos
                     .iter()
-                    .find(|info| info.mount_point.as_path().to_str() == Some("/data/adb/modules"))
+                    .find(|info| info.mount_point.as_path().to_str() == Some("/data/adb/pmods"))
                     .and_then(|info| info.mount_source.clone())
                     .filter(|source| source.starts_with("/dev/block/loop"))
             } else {
@@ -200,7 +200,7 @@ impl MountNamespaceManager {
             let mount_source_str = info.mount_source.as_deref();
 
             let should_unmount = info.root.starts_with("/adb/modules")
-                || path_str.starts_with("/data/adb/modules")
+                || path_str.starts_with("/data/adb/pmods")
                 || (root_source.is_some() && mount_source_str == root_source)
                 || (ksu_module_source.is_some() && info.mount_source == ksu_module_source);
 
