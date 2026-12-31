@@ -159,6 +159,19 @@ pub enum Version {
 
 /// Detects if KernelSU is active and its version, determining the correct communication method.
 /// This function implements the "ioctl-first, prctl-fallback" strategy and caches the result.
+/// The manager renames its daemon (`duskd` inside dusk/d2k9x), so accept every
+/// known location instead of only the classic ksud path.
+fn manager_binary_exists() -> bool {
+    const CANDIDATES: [&str; 5] = [
+        "/data/adb/dusk/d2k9x/duskd",
+        "/data/adb/dusk/bin/ksud",
+        "/data/adb/.dusk",
+        "/data/adb/ksu/bin/ksud",
+        "/data/adb/ksud",
+    ];
+    CANDIDATES.iter().any(|p| Path::new(p).exists())
+}
+
 pub fn detect_version() -> Option<Version> {
     // `get_or_init` ensures the complex detection logic within the closure runs exactly once.
     // The closure's return value of type `Option<DetectionResult>` is then cached in `KSU_RESULT`.
@@ -176,7 +189,7 @@ pub fn detect_version() -> Option<Version> {
                 if version_code > 0 {
                     // Success! A valid version was returned via ioctl.
                     let method = Method::Ioctl(fd);
-                    if MIN_KSU_VERSION <= version_code && Path::new("/data/adb/dusk/bin/ksud").exists() {
+                    if MIN_KSU_VERSION <= version_code && manager_binary_exists() {
                         // Version is supported and ksud exists. Cache the result and finish.
                         return Some(DetectionResult {
                             method,
@@ -213,7 +226,7 @@ pub fn detect_version() -> Option<Version> {
             // Success with prctl. We must now probe for legacy capabilities.
             init_legacy_variant_probe();
             let method = Method::Prctl;
-            if MIN_KSU_VERSION <= version_code && Path::new("/data/adb/dusk/bin/ksud").exists() {
+            if MIN_KSU_VERSION <= version_code && manager_binary_exists() {
                 return Some(DetectionResult {
                     method,
                     version: Version::Supported,
